@@ -1,0 +1,34 @@
+name: Test PHP Assignment
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check PHP version
+        run: php -v
+
+      - name: Run Question 1
+        run: php q1-encapsulation/index.php
+
+      - name: Run Question 2
+        run: php q2-inheritance/index.php
+
+      - name: Run Question 3
+        run: php q3-polymorphism/index.php
+
+      - name: Run Question 4
+        run: php q4-abstraction/index.php
+
+      - name: Upload generated reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: assignment2-reports
+          path: q4-abstraction/output/
